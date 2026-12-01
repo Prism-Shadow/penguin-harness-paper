@@ -16,3 +16,12 @@ We fix the base model to DeepSeek-V4.1-Flash-1017 at the \texttt{max} reasoning 
 The cross-harness protocol compares SkillOpt and SkillAdam across \fwname, Codex CLI, Claude Code, DeepSeek Harness, and Pi. Each harness runs its own no-skill baseline and uses the same base model, reasoning setting, training and test tasks, and benchmark scorers. For each RSI method, the training budget and candidate acceptance rule are fixed across harnesses. We measure held-out score gains in points relative to the baseline in the same harness.
 
 For each test attempt, we record the score, total input tokens, cached input tokens, output tokens, and agent execution time. We compute the cache hit rate by dividing the sum of cached input tokens by the sum of all input tokens across the three repetitions. A complete test repetition covers 30 tasks. We report test cost per repetition and account for training usage separately.
+
+
+\subsection{Experiment 3: Reproducibility of Skill-Based RSI}
+\label{sec:experiment-reproduction}
+
+To check the modular RSI interface described in Section~\ref{sec:organization}, we compare the original SkillOpt training loop~\citep{yang2026skillopt} with a Super Agent following its RSI skill in \fwname on LiveMath~\citep{he2026livemathematicianbench} and OfficeQA~\citep{opsahlong2026officeqa}. The initial harness and evolved harness correspond to each run's target agent skill states \(S_0\) and \(S^*\) in Section~\ref{sec:orchestration}. Tables~\ref{tab:skillopt-reproduction-accuracy} and~\ref{tab:skillopt-reproduction-tokens} summarize task accuracy and reported inference-token usage. The results indicate broadly consistent optimization behavior and comparable overall effectiveness, supporting the practical reproducibility of SkillOpt through skill-based orchestration under the evaluated conditions.
+
+\input{tabs/eval_skillopt_reproduction}
+\input{tabs/eval_skillopt_reproduction_tokens}

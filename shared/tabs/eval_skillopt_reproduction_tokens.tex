@@ -1,0 +1,28 @@
+\begin{table*}[t]
+  \centering
+  \small
+  \caption{Reported inference tokens per test item for the evolved harnesses. Output includes reasoning tokens. These statistics concern the final task evaluation rather than training or prompt-cache reuse.}
+  \label{tab:skillopt-reproduction-tokens}
+  \begingroup
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.12}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllrrr@{}}
+    \toprule
+    Dataset & Model & Implementation & Input & Output & Total \\
+    \midrule
+    \multirow{4}{*}{LiveMath} & \multirow{2}{*}{DeepSeek-V4.1-Flash} & Original & 1,949.34 & 15,240.40 & 17,189.74 \\
+     &  & \fwname & 1,063.27 & 14,981.80 & 16,045.07 \\
+    \cmidrule(lr){2-6}
+     & \multirow{2}{*}{Gemini 4 Hydrogen} & Original & 1,266.13 & 16,516.84 & 17,782.97 \\
+     &  & \fwname & 1,237.95 & 17,491.91 & 18,729.86 \\
+    \midrule
+    \multirow{4}{*}{OfficeQA} & \multirow{2}{*}{DeepSeek-V4.1-Flash} & Original & 113,046.78 & 8,321.97 & 121,368.75 \\
+     &  & \fwname & 103,035.83 & 7,877.85 & 110,913.69 \\
+    \cmidrule(lr){2-6}
+     & \multirow{2}{*}{Gemini 4 Hydrogen} & Original & 22,769.16 & 4,541.17 & 27,310.33 \\
+     &  & \fwname & 25,286.37 & 4,516.84 & 29,803.21 \\
+    \bottomrule
+  \end{tabular*}
+  \par\vspace{3pt}
+  \endgroup
+\end{table*}
